@@ -1,0 +1,74 @@
+@extends('layouts.app')
+
+@section('title', 'Pendaftaran Kursus - KursusKu')
+
+@section('content')
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0">Form Pendaftaran Kursus</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    <!-- Pesan Sukses -->
+                    @if(session('success'))
+                        <div class="alert alert-success">{{ session('success') }}</div>
+                    @endif
+
+                    <!-- Pesan Error -->
+                    @if($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('public.register.store') }}" enctype="multipart/form-data">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Pilih Kursus</label>
+                            <select name="course_id" class="form-select" required>
+                                <option value="">-- Pilih Kursus --</option>
+                                @foreach($courses as $course)
+                                    <option value="{{ $course->id }}">{{ $course->name }} (Rp {{ number_format($course->fee, 0, ',', '.') }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Nama Lengkap</label>
+                                <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Email</label>
+                                <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">No. HP</label>
+                                <input type="text" name="phone" class="form-control" value="{{ old('phone') }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Foto participant (Opsional)</label>
+                                <input type="file" name="photo" class="form-control" accept="image/*">
+                                <small class="text-muted">Format: JPG, PNG, WEBP. Maks 2MB.</small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 mt-3">Daftar Sekarang</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

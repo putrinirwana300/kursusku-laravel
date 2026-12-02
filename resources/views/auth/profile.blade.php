@@ -23,7 +23,8 @@
                     <!-- Header Profil -->
                     <div class="d-flex align-items-center mb-4">
                         <div class="bg-light rounded-circle p-3 me-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                            <span class="fs-5 fw-bold text-secondary">A</span>
+                            {{-- Mengambil huruf pertama dari nama user --}}
+                            <span class="fs-5 fw-bold text-secondary">{{ substr(Auth::user()->name, 0, 1) }}</span>
                         </div>
                         <div>
                             <h5 class="mb-0 fw-bold">Identitas & Kontak</h5>
@@ -50,7 +51,8 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label text-muted small">Jabatan</label>
-                                <input type="text" class="form-control" value="Administrator Sistem">
+                                {{-- Jabatan menyesuaikan role --}}
+                                <input type="text" class="form-control" value="{{ Auth::user()->role === 'admin' ? 'Administrator Sistem' : 'Operator Kursus' }}" readonly>
                             </div>
                         </div>
                         <div class="mb-3">
@@ -80,7 +82,10 @@
                     <h5 class="fw-bold mb-3">Informasi akses</h5>
                     <div class="mb-2">
                         <small class="text-muted d-block">Role</small>
-                        <span class="badge bg-dark">Admin</span>
+                        {{-- Badge Role Dinamis --}}
+                        <span class="badge bg-{{ Auth::user()->role === 'admin' ? 'dark' : 'secondary' }}">
+                            {{ ucfirst(Auth::user()->role) }}
+                        </span>
                     </div>
                     <div class="mb-2">
                         <small class="text-muted d-block">Status</small>

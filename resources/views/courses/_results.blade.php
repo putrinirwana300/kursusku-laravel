@@ -27,13 +27,26 @@
                         </td>
                         <td class="align-middle">
                             <div class="d-flex justify-content-center gap-1">
+                                <!-- Detail: Semua bisa lihat -->
                                 <a href="{{ route('courses.show', $course) }}" class="btn btn-sm btn-outline-info">Detail</a>
-                                <a href="{{ route('courses.edit', $course) }}" class="btn btn-sm btn-outline-warning">Edit</a>
-                                <form method="POST" action="{{ route('courses.destroy', $course) }}" onsubmit="return confirm('Hapus kursus ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
-                                </form>
+
+                                <!-- Edit: Hanya Admin & Operator -->
+                                @auth
+                                    @if(in_array(Auth::user()->role, ['admin', 'operator']))
+                                        <a href="{{ route('courses.edit', $course) }}" class="btn btn-sm btn-outline-warning">Edit</a>
+                                    @endif
+                                @endauth
+
+                                <!-- Hapus: HANYA Admin -->
+                                @auth
+                                    @if(Auth::user()->role === 'admin')
+                                        <form method="POST" action="{{ route('courses.destroy', $course) }}" onsubmit="return confirm('Hapus kursus ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
+                                        </form>
+                                    @endif
+                                @endauth
                             </div>
                         </td>
                     </tr>

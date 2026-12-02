@@ -7,10 +7,16 @@
     <!-- Header: Judul dan Tombol Tambah -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="h3 mb-1">Daftar Kursus</h1>
+            <h1 class="h3 mb-1">Kelola Data Kursus</h1>
             <p class="text-muted mb-0">Data diambil dari MySQL melalui Eloquent.</p>
         </div>
-        <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Tambah Kursus</a>
+        
+        <!-- TOMBOL TAMBAH: Hanya muncul jika role adalah admin atau operator -->
+        @auth
+            @if(in_array(Auth::user()->role, ['admin', 'operator']))
+                <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Tambah Kursus</a>
+            @endif
+        @endauth
     </div>
 
     <!-- Dashboard Count: Dibuat sejajar dan rapi -->
@@ -37,16 +43,14 @@
         </div>
     @endif
 
-    <!-- Form Search & Filter: DITAMBAHKAN ID live-search & status-filter -->
+    <!-- Form Search & Filter -->
     <div class="card shadow-sm mb-3">
         <div class="card-body py-3">
             <form method="GET" action="{{ route('courses.index') }}" class="row g-2 align-items-center">
                 <div class="col-md-5">
-                    <!-- TAMBAHAN: id="live-search" -->
                     <input type="search" id="live-search" name="q" value="{{ $search ?? '' }}" class="form-control" placeholder="Cari kode atau nama kursus...">
                 </div>
                 <div class="col-md-3">
-                    <!-- TAMBAHAN: id="status-filter" -->
                     <select name="status" id="status-filter" class="form-select">
                         <option value="">Semua status</option>
                         <option value="open" @selected(($status ?? '') === 'open')>Open</option>
@@ -62,17 +66,16 @@
         </div>
     </div>
 
-    <!-- Tabel Data: DIGANTI MENJADI PARTIAL VIEW -->
+    <!-- Tabel Data -->
     <div class="card shadow-sm">
         <div class="card-body p-0">
-            <!-- TAMBAHAN: Memanggil file _results.blade.php -->
             @include('courses._results')
         </div>
     </div>
 
 </div>
 
-<!-- TAMBAHAN: Script jQuery untuk Ajax Live Search -->
+<!-- Script jQuery untuk Ajax Live Search -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     let searchTimer;
@@ -81,10 +84,8 @@
         const q = $('#live-search').val();
         const status = $('#status-filter').val();
         
-        // Kirim request Ajax dengan parameter partial=1
         $.get(url, { q: q, status: status, partial: 1 })
         .done(function (html) {
-            // Ganti isi tabel dengan hasil baru
             $('#course-results').replaceWith(html);
         })
         .fail(function () {
@@ -92,7 +93,6 @@
         });
     }
 
-    // 1. Event saat mengetik (Debounce 300ms)
     $(document).on('input', '#live-search', function () {
         clearTimeout(searchTimer);
         searchTimer = setTimeout(function () {
@@ -100,12 +100,10 @@
         }, 300);
     });
 
-    // 2. Event saat ganti filter status
     $(document).on('change', '#status-filter', function () {
         loadCourses();
     });
 
-    // 3. Event saat klik pagination
     $(document).on('click', '#course-results .pagination a', function (e) {
         e.preventDefault();
         const url = $(this).attr('href');
