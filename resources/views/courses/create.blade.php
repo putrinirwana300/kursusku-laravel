@@ -6,7 +6,8 @@
 <div class="container py-4" style="max-width: 760px">
     <h1 class="h3 mb-3">Tambah Kursus</h1>
 
-    <form method="POST" action="{{ route('courses.store') }}" class="card card-body">
+    <!-- TAMBAHKAN enctype="multipart/form-data" DI SINI -->
+    <form method="POST" action="{{ route('courses.store') }}" class="card card-body" enctype="multipart/form-data">
         @csrf
 
         <div class="mb-3">
@@ -25,6 +26,14 @@
             <label class="form-label" for="description">Deskripsi</label>
             <textarea class="form-control" id="description" name="description" rows="3">{{ old('description') }}</textarea>
             @error('description') <div class="text-danger small">{{ $message }}</div> @enderror
+        </div>
+
+        <!-- TAMBAHKAN INPUT GAMBAR DI SINI -->
+        <div class="mb-3">
+            <label class="form-label" for="gambar">Gambar Kursus (Thumbnail)</label>
+            <input class="form-control" type="file" id="gambar" name="gambar" accept="image/*">
+            <small class="text-muted">Format: JPG, PNG. Maksimal 2MB.</small>
+            @error('gambar') <div class="text-danger small">{{ $message }}</div> @enderror
         </div>
 
         <div class="row">

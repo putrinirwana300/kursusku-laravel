@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => 'Asia/Jakarta',
+    'timezone' => 'Asia/Jakarta', // <-- DIUBAH DARI UTC MENJADI ASIA/JAKARTA
 
     /*
     |--------------------------------------------------------------------------

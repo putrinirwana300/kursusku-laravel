@@ -33,6 +33,11 @@
 
             
             <?php if(auth()->guard()->check()): ?>
+                
+                <?php if(in_array(Auth::user()->role, ['admin', 'operator'])): ?>
+                    <a href="<?php echo e(route('dashboard')); ?>" class="nav-link">Dashboard</a>
+                <?php endif; ?>
+                
                 <a href="<?php echo e(route('courses.index')); ?>" class="nav-link">Data Kursus</a>
                 <a href="<?php echo e(route('admin.participants.index')); ?>" class="nav-link">Data Peserta</a>
                 <a href="<?php echo e(route('admin.enrollments.index')); ?>" class="nav-link">Data Pendaftaran</a>
@@ -65,11 +70,16 @@
                             </a>
                         </li>
 
-                        <!-- MENU KELOLA AKUN (HANYA UNTUK ADMIN) -->
+                        <!-- MENU KELOLA AKUN & AUDIT LOG (HANYA UNTUK ADMIN) -->
                         <?php if(Auth::user()->role === 'admin'): ?>
                         <li style="margin: 0; padding: 0;">
                             <a href="<?php echo e(route('admin.users.index')); ?>" style="display: block !important; width: 100% !important; padding: 10px 20px !important; color: #333333 !important; font-size: 14px !important; font-family: inherit !important; text-decoration: none !important; text-align: left !important; background-color: transparent !important; border: none !important; box-sizing: border-box !important; font-weight: normal !important;">
                                 Kelola Akun
+                            </a>
+                        </li>
+                        <li style="margin: 0; padding: 0;">
+                            <a href="<?php echo e(route('admin.activity-logs.index')); ?>" style="display: block !important; width: 100% !important; padding: 10px 20px !important; color: #333333 !important; font-size: 14px !important; font-family: inherit !important; text-decoration: none !important; text-align: left !important; background-color: transparent !important; border: none !important; box-sizing: border-box !important; font-weight: normal !important;">
+                                Audit Log
                             </a>
                         </li>
                         <?php endif; ?>

@@ -17,31 +17,33 @@
         .login-form-box { width: 100%; max-width: 400px; }
         .login-form-box h2 { font-weight: 700; color: #1f2937; margin-bottom: 0.5rem; }
         .login-form-box p { color: #6b7280; margin-bottom: 2rem; }
-        .form-control { padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db; background-color: #fff !important; }
+        
+        /* PERBAIKAN CSS AGAR INPUT TIDAK BERANTAKAN */
+        .form-control { padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db; background-color: #fff !important; width: 100%; box-sizing: border-box; }
         .form-control:focus { border-color: #0f766e; box-shadow: 0 0 0 0.25rem rgba(15, 118, 110, 0.25); }
+        
         .btn-login { background-color: #0f766e; color: white; padding: 0.75rem; border-radius: 0.5rem; font-weight: 600; width: 100%; border: none; transition: all 0.3s; }
         .btn-login:hover { background-color: #115e59; transform: translateY(-2px); }
+        
         @media (max-width: 768px) { .login-left { display: none; } .login-right { background-color: #f8f9fa; } .login-form-box { background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); } }
     </style>
 </head>
 <body>
 
 <div class="login-container">
+    <!-- Sisi Kiri: Banner -->
     <div class="login-left">
         <h1>Selamat Datang<br>Kembali! 👋</h1>
         <p>Masuk ke akun Anda untuk melanjutkan perjalanan belajar dan mengelola kursus Anda di KursusKu.</p>
     </div>
 
+    <!-- Sisi Kanan: Form -->
     <div class="login-right">
         <div class="login-form-box">
             <h2>Masuk ke Dashboard</h2>
             <p>Silakan masukkan kredensial Anda.</p>
 
-            <!-- Kotak Pesan Error (Akan muncul jika ada error) -->
-            <div id="error-box" class="alert alert-danger d-none">
-                <ul id="error-list" class="mb-0"></ul>
-            </div>
-
+            <!-- Kotak Pesan Error Laravel (Jika Email/Password salah) -->
             <?php if($errors->any()): ?>
                 <div class="alert alert-danger">
                     <ul class="mb-0">
@@ -52,22 +54,26 @@
                 </div>
             <?php endif; ?>
 
-            <!-- Form dengan ID untuk JavaScript -->
+            <!-- Form Login -->
             <form method="POST" action="<?php echo e(route('login.post')); ?>" id="loginForm">
                 <?php echo csrf_field(); ?>
                 
+                <!-- Input Email -->
                 <div class="mb-3">
                     <label for="email" class="form-label fw-semibold">Email</label>
                     <input type="email" name="email" id="email" class="form-control" placeholder="Masukkan email Anda" required autocomplete="off">
+                    <!-- Pesan error HTML5 (jika kosong) -->
                     <div id="email-error" class="text-danger small mt-1 d-none">Email wajib diisi!</div>
                 </div>
 
+                <!-- Input Password -->
                 <div class="mb-4">
                     <label for="password" class="form-label fw-semibold">Password</label>
                     <div class="input-group">
                         <input type="password" name="password" id="password" class="form-control" placeholder="Masukkan password" required autocomplete="new-password">
                         <button class="btn btn-outline-secondary" type="button" id="togglePassword">Lihat</button>
                     </div>
+                    <!-- Pesan error HTML5 (jika kosong) -->
                     <div id="password-error" class="text-danger small mt-1 d-none">Password wajib diisi!</div>
                 </div>
 
@@ -129,11 +135,6 @@
         // Jika ada error, cegah form terkirim
         if (hasError) {
             e.preventDefault();
-            // Tampilkan pesan di kotak merah atas
-            const errorBox = document.getElementById('error-box');
-            const errorList = document.getElementById('error-list');
-            errorList.innerHTML = '<li>Harap isi Email dan Password terlebih dahulu!</li>';
-            errorBox.classList.remove('d-none');
         }
     });
 </script>
